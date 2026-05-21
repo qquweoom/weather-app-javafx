@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controllers.MainController"
+      spacing="30" alignment="CENTER" fillWidth="true">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="dataTypeGroup"/>
+        <ToggleGroup fx:id="locationTypeGroup"/>
+    </fx:define>
+
+    <!-- sekcja wyboru typu danych -->
+    <VBox spacing="10" alignment="CENTER">
+        <Label text="Wybierz typ danych, które chcesz zobaczyć:" style="-fx-font-weight: bold;"/>
+        <TitledPane text="Typ danych" collapsible="false">
+            <VBox spacing="15" alignment="CENTER">
+                <HBox spacing="15" alignment="CENTER">
+                    <RadioButton text="Zakres dat" fx:id="historicalRadio" toggleGroup="$dataTypeGroup" userData="historical" selected="true"/>
+                    <RadioButton text="Prognoza" fx:id="forecastRadio" toggleGroup="$dataTypeGroup" userData="forecast"/>
+                </HBox>
+                <Label text="Podaj zakres dat lub liczbę dni:"/>
+                <HBox spacing="15" alignment="CENTER">
+                    <DatePicker fx:id="startDatePicker"/>
+                    <DatePicker fx:id="endDatePicker"/>
+                    <TextField fx:id="daysField" promptText="Liczba dni" disable="true"/>
+                </HBox>
+            </VBox>
+        </TitledPane>
+    </VBox>
+
+    <!-- sekcja wyboru lokalizacji -->
+    <VBox spacing="10" alignment="CENTER">
+        <VBox spacing="50" alignment="CENTER">
+            <Label text="Wybierz sposób określenia lokalizacji:" style="-fx-font-weight: bold;"/>
+        </VBox>
+        <TitledPane text="Lokalizacja" collapsible="false">
+            <VBox spacing="15" alignment="CENTER">
+                <HBox spacing="15" alignment="CENTER">
+                    <RadioButton text="Nazwa miasta" fx:id="cityRadio" toggleGroup="$locationTypeGroup" userData="city" selected="true"/>
+                    <RadioButton text="Współrzędne geograficzne" fx:id="coordsRadio" toggleGroup="$locationTypeGroup" userData="coords"/>
+                </HBox>
+                <Label text="Podaj nazwę miasta lub współrzędne geograficzne:"/>
+                <HBox spacing="15" alignment="CENTER">
+                    <TextField fx:id="cityField" promptText="Nazwa miasta" maxWidth="200"/>
+                    <TextField fx:id="latField" promptText="Szerokość geo" disable="true" maxWidth="150"/>
+                    <TextField fx:id="lonField" promptText="Długość geo" disable="true" maxWidth="150"/>
+                </HBox>
+            </VBox>
+        </TitledPane>
+    </VBox>
+
+    <!-- sekcja wyboru danych do wyświetlenia -->
+    <VBox spacing="10" alignment="CENTER">
+        <VBox spacing="50" alignment="CENTER">
+            <Label text="Wybierz dane, które chcesz zobaczyć na wykresie. Zaznacz specjalny przycisk, aby uzyskać poszczególne wykresy dla każdej zmiennej?" style="-fx-font-weight: bold;"/>
+        </VBox>
+        <TitledPane text="Wybór danych pogodowych" collapsible="false">
+            <VBox spacing="15" alignment="CENTER">
+                <HBox spacing="20" alignment="CENTER">
+                    <Region/>
+                    <CheckBox fx:id="windCheck" text="Prędkość wiatru"/>
+                    <CheckBox fx:id="soilTempCheck" text="Temperatura gleby"/>
+                    <CheckBox fx:id="tempCheck" text="Temperatura"/>
+                    <CheckBox fx:id="rainCheck" text="Opady"/>
+                    <CheckBox fx:id="pressureCheck" text="Ciśnienie"/>
+                    <CheckBox fx:id="separateChartsCheck" text="Oddzielny wykres dla każdej zmiennej"/>
+                    <Region/>
+                </HBox>
+            </VBox>
+        </TitledPane>
+    </VBox>
+
+    <HBox alignment="CENTER">
+        <Button text="Pokaż dane" onAction="#handleShowData" maxWidth="200"/>
+    </HBox>
+</VBox>

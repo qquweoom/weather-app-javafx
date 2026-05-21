@@ -1,0 +1,28 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom, #f4eeff, #dacefd);
+}
+
+.titled-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d26bff;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+}
+
+.button {
+    -fx-background-color: #d26bff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-radius: 5;
+}
+
+.button:hover {
+    -fx-background-color: #dd89ff;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
